@@ -1,0 +1,72 @@
+% 使用 XeLaTeX 编译。复制此文件到每个独立题目目录，并替换所有内容占位项。
+\documentclass[UTF8,zihao=-4,oneside]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=23mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz,pgfplots,booktabs,array,enumitem,fancyhdr,needspace,tcolorbox,microtype}
+\tcbuselibrary{breakable}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,intersections,positioning,patterns}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{}
+\IfFontExistsTF{TeXGyreTermes}{\setmainfont{TeXGyreTermes}}{}
+\linespread{1.23}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.5pt}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\setcounter{secnumdepth}{2}
+\ctexset{section={format=\large\bfseries,beforeskip=13pt,afterskip=6pt},
+         subsection={format=\normalsize\bfseries,beforeskip=9pt,afterskip=4pt}}
+% 将以下元信息按每题实际情况替换
+\newcommand{\Topic}{圆锥曲线专题}
+\newcommand{\Source}{演示例题}
+\newcommand{\ColumnName}{一题多解·数学方法}
+\newcommand{\ArticleTitle}{从弦中点到垂径定理}
+\newcommand{\ArticleSubtitle}{坐标运算与伸缩变换的联系}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \Topic：\Source}
+\fancyhead[R]{\footnotesize \ColumnName}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\tcbset{colback=white,colframe=black,boxrule=.4pt,arc=1mm,
+        left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=7pt,after skip=7pt}
+\newtcolorbox{questionbox}{breakable=false}
+\newtcolorbox{methodnote}{colback=black!4,colframe=black!20,boxrule=.3pt,
+    arc=.7mm,breakable=false,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newcommand{\method}[1]{\needspace{5\baselineskip}\noindent\textbf{#1}\par\vspace{2pt}}
+\newcommand{\keypoint}[1]{\textbf{#1}}
+\begin{document}
+\begin{center}{\Large\bfseries\ArticleTitle}\par\vspace{3pt}{\small\ArticleSubtitle}\end{center}
+
+\begin{questionbox}
+\textbf{题目}　已知椭圆 $C:\dfrac{x^2}{4}+y^2=1$，直线 $l:y=1-\dfrac{x}{2}$ 与 $C$ 交于不同的两点 $A,B$。求弦 $AB$ 的中点，并从两种角度说明结论。
+\end{questionbox}
+\section{审题与思路分析}
+本题的目标不是求弦长，而是确定两端点的坐标平均值。常规路线是联立方程后利用根与系数的关系；另一条路线是把椭圆伸缩为圆，再将中点问题转化为垂径定理。
+\begin{center}
+\begin{tikzpicture}[scale=1.55,>=stealth]
+\draw[->] (-2.5,0)--(2.65,0) node[right]{$x$};
+\draw[->] (0,-1.35)--(0,1.55) node[above]{$y$};
+\draw[thick] (0,0) ellipse (2 and 1);
+\draw (-.6,1.3)--(2.4,-.2) node[right]{$l$};
+\draw[dashed] (0,0)--(1,.5);
+\fill (0,1) circle (.9pt) node[above right]{$A$};
+\fill (2,0) circle (.9pt) node[below right]{$B$};
+\fill (1,.5) circle (.9pt) node[above right]{$M$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\section{一题多解}
+\method{方法一：联立方程与根的对称式（常规主解）}
+将 $y=1-\dfrac{x}{2}$ 代入椭圆，得 $x^2-2x=0$。判别式为 $4>0$，故有两个不同实根。由根与系数的关系得 $x_A+x_B=2$，所以 $x_M=1$。中点也在直线 $l$ 上，故 $y_M=1-\dfrac12=\dfrac12$。因此 $\boxed{M(1,\dfrac12)}$。
+\method{方法二：伸缩变换与垂径定理（结构解释）}
+令 $u=\dfrac{x}{2},v=y$，则椭圆化为单位圆 $u^2+v^2=1$，直线化为 $u+v=1$。圆心到该直线的距离为 $\dfrac{1}{\sqrt2}<1$，故确有非退化弦。圆心在该直线上的垂足为 $(\dfrac12,\dfrac12)$，由垂径定理，这就是变换后的弦中点。伸缩保持中点，逆变换得 $\boxed{M(1,\dfrac12)}$。
+\begin{methodnote}
+\textbf{方法比较}　方法一通过根和求平均值；方法二通过归一化后的垂直关系解释中点。伸缩保持共线与分点比，但不一般保持原坐标中的角度或长度。
+\end{methodnote}
+\section*{题后评}
+遇到椭圆中点问题，既要会利用根与系数，还要观察能否归一化为圆。切忌直接在原椭圆中使用圆的垂径定理。
+
+\end{document}

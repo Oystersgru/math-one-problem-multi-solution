@@ -1,0 +1,68 @@
+% 使用 XeLaTeX 编译。复制此文件到每个独立题目目录，并替换所有内容占位项。
+\documentclass[UTF8,zihao=-4,oneside]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=23mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz,pgfplots,booktabs,array,enumitem,fancyhdr,needspace,tcolorbox,microtype}
+\tcbuselibrary{breakable}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,intersections,positioning,patterns}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{}
+\IfFontExistsTF{TeXGyreTermes}{\setmainfont{TeXGyreTermes}}{}
+\linespread{1.23}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.5pt}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\setcounter{secnumdepth}{2}
+\ctexset{section={format=\large\bfseries,beforeskip=13pt,afterskip=6pt},
+         subsection={format=\normalsize\bfseries,beforeskip=9pt,afterskip=4pt}}
+% 将以下元信息按每题实际情况替换
+\newcommand{\Topic}{函数与导数专题}
+\newcommand{\Source}{改编演示例题}
+\newcommand{\ColumnName}{一题多解·数学方法}
+\newcommand{\ArticleTitle}{从零点分布到不等式估计}
+\newcommand{\ArticleSubtitle}{前问结论如何为后问服务}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \Topic：\Source}
+\fancyhead[R]{\footnotesize \ColumnName}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\tcbset{colback=white,colframe=black,boxrule=.4pt,arc=1mm,
+        left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=7pt,after skip=7pt}
+\newtcolorbox{questionbox}{breakable=false}
+\newtcolorbox{methodnote}{colback=black!4,colframe=black!20,boxrule=.3pt,
+    arc=.7mm,breakable=false,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newcommand{\method}[1]{\needspace{5\baselineskip}\noindent\textbf{#1}\par\vspace{2pt}}
+\newcommand{\keypoint}[1]{\textbf{#1}}
+\begin{document}
+\begin{center}{\Large\bfseries\ArticleTitle}\par\vspace{3pt}{\small\ArticleSubtitle}\end{center}
+
+\begin{questionbox}
+\textbf{题目}　设 $f(x)=a\mathrm{e}^x-x^2$（$a\in\mathbb R$）。若 $f$ 有三个不同的零点 $x_1<x_2<x_3$，求 $a$ 的范围，并证明 $\dfrac{x_1^2}{x_3}<\dfrac{2}{\mathrm{e}^2}$。
+\end{questionbox}
+\section{审题与思路分析}
+参数 $a$ 与指数函数相乘，可将零点方程改写为 $a=x^2\mathrm{e}^{-x}$。先确定固定曲线与水平直线的交点分布，再借助零点方程估计目标式，无需求出三个根的具体值。
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.2cm,axis lines=middle,xmin=-1.05,xmax=6,ymin=-.04,ymax=.75,xtick={0,2},ytick={.3},yticklabels={$a$},xlabel={$x$},ylabel={$y$},samples=220,clip=true]
+\addplot[black,thick,domain=-1:6]{x^2*exp(-x)};
+\addplot[black,dashed,domain=-1:6]{.3};
+\node[anchor=south west] at (axis cs:2.1,.54) {$y=x^2\mathrm{e}^{-x}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\section{参数范围与零点分布}
+令 $g(x)=x^2\mathrm{e}^{-x}$，则 $g'(x)=x(2-x)\mathrm{e}^{-x}$。因此 $g$ 在 $(-\infty,0)$ 上严格递减，在 $(0,2)$ 上严格递增，在 $(2,+\infty)$ 上严格递减。又 $g(0)=0$，$g(2)=4/\mathrm{e}^2$，左右无穷远处的极限分别为 $+\infty$ 与 $0$。由连续性与单调性，$g(x)=a$ 恰有三个不同实根当且仅当 $\boxed{0<a<4/\mathrm{e}^2}$，此时 $x_1<0<x_2<2<x_3$。两端点均不满足三个不同零点。
+\section{不等式的一题多解}
+\method{方法一：利用前问直接放缩（首选）}
+由 $x_1^2=a\mathrm{e}^{x_1}<a$（$a>0,x_1<0$）及 $x_3>2$，得 $\dfrac{x_1^2}{x_3}<\dfrac a2<\dfrac{2}{\mathrm{e}^2}$。
+\method{方法二：消去参数，构造辅助函数}
+由两零点方程，得 $\dfrac{x_1^2}{x_3}=\mathrm{e}^{x_1}x_3\mathrm{e}^{-x_3}<x_3\mathrm{e}^{-x_3}$。令 $h(x)=x\mathrm{e}^{-x}$，则 $h'(x)=(1-x)\mathrm{e}^{-x}<0$（$x>2$）。所以 $x_3\mathrm{e}^{-x_3}<2/\mathrm{e}^2$，原不等式成立。
+\begin{methodnote}
+\textbf{方法比较}　前法直接使用参数上界，后法借助零点关系消去参数，再用单调性获得上界。两法都利用了零点的位置关系。
+\end{methodnote}
+
+\end{document}

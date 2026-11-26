@@ -1,0 +1,72 @@
+% 使用 XeLaTeX 编译。复制此文件到每个独立题目目录，并替换所有内容占位项。
+\documentclass[UTF8,zihao=-4,oneside]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=23mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz,pgfplots,booktabs,array,enumitem,fancyhdr,needspace,tcolorbox,microtype}
+\tcbuselibrary{breakable}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,intersections,positioning,patterns}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{}
+\IfFontExistsTF{TeXGyreTermes}{\setmainfont{TeXGyreTermes}}{}
+\linespread{1.23}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.5pt}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\setcounter{secnumdepth}{2}
+\ctexset{section={format=\large\bfseries,beforeskip=13pt,afterskip=6pt},
+         subsection={format=\normalsize\bfseries,beforeskip=9pt,afterskip=4pt}}
+% 将以下元信息按每题实际情况替换
+\newcommand{\Topic}{【待替换：专题名称】}
+\newcommand{\Source}{【待替换：考试出处与题号】}
+\newcommand{\ColumnName}{一题多解·数学方法}
+\newcommand{\ArticleTitle}{【待替换：问题结构标题】}
+\newcommand{\ArticleSubtitle}{【待替换：副标题】}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \Topic：\Source}
+\fancyhead[R]{\footnotesize \ColumnName}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\tcbset{colback=white,colframe=black,boxrule=.4pt,arc=1mm,
+        left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=7pt,after skip=7pt}
+\newtcolorbox{questionbox}{breakable=false}
+\newtcolorbox{methodnote}{colback=black!4,colframe=black!20,boxrule=.3pt,
+    arc=.7mm,breakable=false,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newcommand{\method}[1]{\needspace{5\baselineskip}\noindent\textbf{#1}\par\vspace{2pt}}
+\newcommand{\keypoint}[1]{\textbf{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\ArticleTitle}\par\vspace{3pt}
+{\small\ArticleSubtitle}
+\end{center}
+\begin{questionbox}
+\noindent\textbf{题目}\quad{}【待替换：完整题干、所有条件和分问，保持原题信息】
+\end{questionbox}
+
+\section{审题与思路分析}
+【待替换：用自然段说明已知条件、关键障碍、推荐切入点与后问衔接，绝不先堆砌答案。】
+
+% 图形按需添加：请用 TikZ 或 pgfplots 在此插入图形，确保数学准确、黑白印刷清晰。
+
+\section{逐问解答}
+\subsection{第（1）问}
+【待替换：完整解答；简单小问保持简洁。】
+
+\subsection{第（2）问}
+\method{方法一：首选方法（高中自然解）}
+【待替换：方法一的数学推导和结论。】
+\begin{methodnote}
+\textbf{思维提示}\quad{}【待替换：该方法从哪里想到、关键条件是什么。】
+\end{methodnote}
+\method{方法二：另一种切入方式}
+【待替换：若不构成实质不同的解法，请删除整段。】
+
+\section*{拓展阅读：按需拟定的主题}
+【待替换：如无与题目自然关联的拓展，可删去此节。】
+
+\section*{课堂小结}
+【待替换：2--5 句总结可迁移的解题方法和常见错误。】
+\end{document}
